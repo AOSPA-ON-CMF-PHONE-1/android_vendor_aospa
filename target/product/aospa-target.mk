@@ -282,6 +282,14 @@ PRODUCT_PACKAGES += \
     libprotobuf-cpp-full-3.9.1-vendorcompat \
     libprotobuf-cpp-lite-3.9.1-vendorcompat
 
+# Qualcomm-only components. MediaTek products must not pull these modules:
+# many of them are absent on MTK and the QTI wrappers can conflict with the
+# vendor's native telephony implementation.
+AOSPA_QCOM_PLATFORM_LIST := \
+    msm% sm% sd% qcom% kona lahaina lito atoll bengal blair crow holi kalama \
+    parrot pineapple sun taro volcano
+ifneq ($(filter $(AOSPA_QCOM_PLATFORM_LIST),$(TARGET_BOARD_PLATFORM)),)
+
 # QTI VNDK Framework Detect
 PRODUCT_PACKAGES += \
     libvndfwk_detect_jni.qti \
@@ -295,6 +303,11 @@ PRODUCT_PACKAGES += \
 
 # Qualcomm Common
 $(call inherit-product, device/qcom/common/common.mk)
+
+# Snapdragon Clang
+$(call inherit-product, vendor/qcom/sdclang/config/SnapdragonClang.mk)
+
+endif
 
 # Rescue Party
 # Disable RescueParty due to high risk of data loss
@@ -321,10 +334,8 @@ endif
 # SEPolicy
 $(call inherit-product, vendor/aospa/sepolicy/sepolicy.mk)
 
-# Snapdragon Clang
-$(call inherit-product, vendor/qcom/sdclang/config/SnapdragonClang.mk)
-
 # Telephony - CLO
+ifneq ($(filter $(AOSPA_QCOM_PLATFORM_LIST),$(TARGET_BOARD_PLATFORM)),)
 PRODUCT_PACKAGES += \
     extphonelib \
     extphonelib-product \
@@ -349,6 +360,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_BOOT_JARS += \
     tcmiface \
     telephony-ext
+endif
 
 # Telephony - AOSP
 ifneq ($(TARGET_NO_TELEPHONY), true)
