@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!--
+     SPDX-FileCopyrightText: Paranoid Android
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest>
+  <!-- MTK device: no QCOM platform manifest included -->
+  <project path="device/nothing/Tetris" name="AOSPA/android_device_nothing_Tetris" remote="aospa" revision="uvite" />
+</manifest>

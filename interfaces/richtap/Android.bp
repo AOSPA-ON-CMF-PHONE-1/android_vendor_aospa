@@ -12,7 +12,9 @@ aidl_interface {
             platform_apis: true,
         },
         ndk: {
-            enabled: true,
+            // Tetris ships its own vendor.aac.hardware.richtap.vibrator-V2-ndk
+            // prebuilt; generating the AOSPA NDK variant conflicts with it.
+            enabled: false,
         },
         cpp: {
             enabled: true,

@@ -37,7 +37,7 @@ PRODUCT_MAKEFILES += \
     $(LOCAL_DIR)/sky/aospa_sky.mk \
     $(LOCAL_DIR)/spes/aospa_spes.mk \
     $(LOCAL_DIR)/sunny/aospa_sunny.mk \
-    $(LOCAL_DIR)/surya/aospa_surya.mk
+    $(LOCAL_DIR)/surya/aospa_surya.mk \
 
 # Lunch targets
 COMMON_LUNCH_CHOICES += \
