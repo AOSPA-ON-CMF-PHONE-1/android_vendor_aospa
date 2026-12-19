@@ -399,11 +399,6 @@ PRODUCT_VENDOR_MOVE_ENABLED := true
 PRODUCT_PACKAGES += \
     GameSpace
 
-# LMOFreeform
-PRODUCT_PACKAGES += \
-    LMOFreeform \
-    LMOFreeformSidebar
-
 # Datura
 PRODUCT_PACKAGES += \
     Datura
