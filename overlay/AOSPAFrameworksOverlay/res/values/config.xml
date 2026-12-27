@@ -150,4 +150,7 @@
     <!-- Behavior of power + volume up: 1 - mute toggle (prevent ringing), as on Pixel.
          Long press power for the assistant moves the power menu to this chord. -->
     <integer name="config_keyChordPowerVolumeUp">1</integer>
+
+    <!-- Offer the wallpaper on the always-on display -->
+    <bool name="config_dozeSupportsAodWallpaper">true</bool>
 </resources>
