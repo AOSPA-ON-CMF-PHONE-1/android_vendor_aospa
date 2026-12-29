@@ -181,6 +181,14 @@ PRODUCT_PACKAGES += \
     libprotobuf-cpp-full-3.9.1-vendorcompat \
     libprotobuf-cpp-lite-3.9.1-vendorcompat
 
+# Non-Qualcomm SoCs: skip lookups of QTI-only services (perf HAL, servicetracker)
+# and QTI vendor properties that do not exist there.
+ifeq ($(TARGET_DISABLE_QTI_HOOKS), true)
+$(call soong_config_set_bool,aospaQtiVars,disable_qti_hooks,true)
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.aospa.disable_qti_hooks=true
+endif
+
 # QTI VNDK Framework Detect
 PRODUCT_PACKAGES += \
     libvndfwk_detect_jni.qti \
