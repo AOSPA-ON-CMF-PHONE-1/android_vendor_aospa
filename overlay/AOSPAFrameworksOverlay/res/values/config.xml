@@ -16,7 +16,9 @@
         <item>"/system/lib64/libEGL.so"</item>
         <item>"/system/lib64/libGLESv2.so"</item>
         <item>"/system/lib64/libhwui.so"</item>
-        <item>"/system/system_ext/priv-app/PenguinSystemUI/PenguinSystemUI.apk"</item>
+        <item>"/system_ext/priv-app/PenguinSystemUI/PenguinSystemUI.apk"</item>
+        <item>"/system_ext/priv-app/PenguinSystemUI/oat/arm64/PenguinSystemUI.odex"</item>
+        <item>"/system_ext/priv-app/PenguinSystemUI/oat/arm64/PenguinSystemUI.vdex"</item>
         <item>"/vendor/lib64/libcamxexternalformatutils.so"</item>
         <item>"/vendor/lib64/libipebpsstriping170.so"</item>
         <item>"/vendor/lib64/libipebpsstriping.so"</item>
@@ -148,4 +150,7 @@
     <!-- Behavior of power + volume up: 1 - mute toggle (prevent ringing), as on Pixel.
          Long press power for the assistant moves the power menu to this chord. -->
     <integer name="config_keyChordPowerVolumeUp">1</integer>
+
+    <!-- Offer the wallpaper on the always-on display -->
+    <bool name="config_dozeSupportsAodWallpaper">true</bool>
 </resources>

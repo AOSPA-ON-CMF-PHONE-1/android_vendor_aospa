@@ -1,0 +1,6 @@
+flag_value {
+  package: "com.android.systemui"
+  name: "back_button_on_bouncer_fix"
+  state: ENABLED
+  permission: READ_ONLY
+}

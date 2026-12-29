@@ -1,0 +1,11 @@
+# Desktop windowing for large screens. A product adds this map to PRODUCT_RELEASE_CONFIG_MAPS
+# (see aospa-target.mk), which contributes the tablet flag values to its release config.
+default_containers: "product"
+default_containers: "system"
+default_containers: "system_ext"
+default_containers: "vendor"
+
+release_config {
+    name: "cp2a"
+    flag_value_files: "release_configs/cp2a.textproto"
+}

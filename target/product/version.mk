@@ -19,7 +19,7 @@ AOSPA_MAJOR_VERSION := celerity
 
 # The PenguinOS release, shown in About phone and the updater and used in package names.
 # A build can override it with AOSPA_BUILDVERSION.
-AOSPA_MINOR_VERSION := 17.1
+AOSPA_MINOR_VERSION := 17.1.1
 ifdef AOSPA_BUILDVERSION
     AOSPA_MINOR_VERSION := $(AOSPA_BUILDVERSION)
 endif

@@ -1,0 +1,6 @@
+flag_value {
+  package: "android.view.inputmethod"
+  name: "ime_switcher_menu_large_screen"
+  state: ENABLED
+  permission: READ_ONLY
+}

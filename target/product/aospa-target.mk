@@ -41,6 +41,12 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.surface_flinger.supports_background_blur=1
 endif
 
+# Desktop windowing flags for large screens (taskbar, freeform windows, mouse). Tablets set
+# TARGET_IS_TABLET in their device.mk, which is inherited before this file.
+ifeq ($(TARGET_IS_TABLET),true)
+PRODUCT_RELEASE_CONFIG_MAPS += vendor/aospa/release/tablet/release_config_map.textproto
+endif
+
 # AOSPA Version.
 $(call inherit-product, vendor/aospa/target/product/version.mk)
 
@@ -179,6 +185,14 @@ ifeq ($(TARGET_HAS_UDFPS), true)
 PRODUCT_PACKAGES += \
     UdfpsAnimations \
     UdfpsIcons
+endif
+
+# Non-Qualcomm SoCs (e.g. Google Tensor): skip lookups of QTI-only services
+# (perf HAL, servicetracker) and QTI vendor properties that do not exist there
+ifeq ($(TARGET_DISABLE_QTI_HOOKS), true)
+$(call soong_config_set_bool,aospaQtiVars,disable_qti_hooks,true)
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.aospa.disable_qti_hooks=true
 endif
 
 # Keyboard: the PenguinOS LatinIME instead of Gboard
@@ -384,11 +398,6 @@ PRODUCT_VENDOR_MOVE_ENABLED := true
 # GameSpace
 PRODUCT_PACKAGES += \
     GameSpace
-
-# LMOFreeform
-PRODUCT_PACKAGES += \
-    LMOFreeform \
-    LMOFreeformSidebar
 
 # Datura
 PRODUCT_PACKAGES += \

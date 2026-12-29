@@ -9,6 +9,7 @@ SPDX-FileCopyrightText: 2024 Paranoid Android
 SPDX-License-Identifier: Apache-2.0
 """
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -109,6 +110,29 @@ def grind_beans(device: str) -> list[Element]:
     }
 
     return list(projects.values())
+
+
+def drifted(project: Element) -> bool:
+    """True if the checkout at the project's path is missing, or is a detached checkout synced
+    from another manifest entry (e.g. another device's lunch) that lacks the beans' revision."""
+    path = Path(project.get("path", project.get("name", "")))
+    if not path.exists():
+        return True
+    remote, revision = project.get("remote"), project.get("revision")
+    if not remote or not revision or re.fullmatch(r"[0-9a-f]{40}", revision):
+        return False
+
+    def git(*args):
+        return subprocess.run(["git", "-C", str(path), *args], capture_output=True, text=True)
+
+    # Leave local working branches alone; repo checks out detached heads.
+    if git("symbolic-ref", "-q", "HEAD").returncode == 0:
+        return False
+    wanted = f"refs/remotes/{remote}/{revision}"
+    synced_from = git("for-each-ref", "--format=%(symref)", "refs/remotes/m/").stdout.split()
+    if not synced_from or wanted in synced_from:
+        return False
+    return git("merge-base", "--is-ancestor", wanted, "HEAD").returncode != 0
 
 
 def main():
@@ -267,10 +291,11 @@ def main():
     else:
         print("No changes were necessary to the barista recipe.")
 
-    if not brewable_projects:
-        brewable_projects = [
-            path for path in mentioned_projects if not Path(path).exists()
-        ]
+    for project in projects:
+        path = project.get("path", project.get("name", ""))
+        if path not in brewable_projects and drifted(project):
+            brewable_projects.append(path)
+            print(f"Re-brewing {path}: checkout does not match the beans")
 
     # A removed ingredient's upstream project may not be in this checkout at all, and repo
     # refuses to sync the whole list over one unknown path.

@@ -1,0 +1,6 @@
+flag_value {
+  package: "com.android.systemui"
+  name: "press_any_key_to_access_bouncer_2"
+  state: ENABLED
+  permission: READ_ONLY
+}
