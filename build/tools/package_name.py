@@ -18,6 +18,7 @@ ro.build.date.utc in UTC, so the name stays the same however late the package is
 
 import argparse
 import datetime
+import os
 import sys
 import zipfile
 
@@ -26,15 +27,33 @@ GMS_MARKERS = ("/priv-app/Phonesky/", "/priv-app/PrebuiltGmsCore")
 
 
 def read_props(target_files):
-    with zipfile.ZipFile(target_files) as zf:
-        names = zf.namelist()
+    dir_path = target_files[:-4] if target_files.endswith(".zip") else target_files
+    if os.path.isdir(target_files) or (not os.path.exists(target_files) and os.path.isdir(dir_path)):
+        root = target_files if os.path.isdir(target_files) else dir_path
         for name in BUILD_PROPS:
-            if name in names:
-                body = zf.read(name).decode(errors="replace")
+            prop_path = os.path.join(root, name)
+            if os.path.isfile(prop_path):
+                with open(prop_path, encoding="utf-8", errors="replace") as f:
+                    body = f.read()
                 break
         else:
-            raise SystemExit(f"{target_files}: no system build.prop; is this a target-files zip?")
-        gms = any(marker in name for name in names for marker in GMS_MARKERS)
+            raise SystemExit(f"{root}: no system build.prop; is this a target-files directory?")
+        gms = False
+        for dirpath, _, _ in os.walk(root):
+            rel = dirpath[len(root):] + "/"
+            if any(marker in rel for marker in GMS_MARKERS):
+                gms = True
+                break
+    else:
+        with zipfile.ZipFile(target_files) as zf:
+            names = zf.namelist()
+            for name in BUILD_PROPS:
+                if name in names:
+                    body = zf.read(name).decode(errors="replace")
+                    break
+            else:
+                raise SystemExit(f"{target_files}: no system build.prop; is this a target-files zip?")
+            gms = any(marker in name for name in names for marker in GMS_MARKERS)
     props = {}
     for line in body.splitlines():
         if "=" in line and not line.startswith("#"):
