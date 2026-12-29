@@ -101,6 +101,11 @@ $(call inherit-product, vendor/google/gms/config.mk)
 $(call inherit-product, vendor/google/pixel/config.mk)
 else ifneq ($(wildcard vendor/pixel/gms/products/gms.mk),)
 PRODUCT_SOURCE_ROOT_DIRS += -vendor/aospa/prebuilt/pixel
+# Keep AOSP/ROM Dialer (avoids Dialer <-> GoogleDialer mutual override dropping both)
+# while retaining Google Messages from PixelOS GMS.
+WITH_GMS_COMMS_SUITE := false
+PRODUCT_PACKAGES += \
+    PrebuiltBugle
 $(call inherit-product, vendor/pixel/gms/products/gms.mk)
 endif
 endif
