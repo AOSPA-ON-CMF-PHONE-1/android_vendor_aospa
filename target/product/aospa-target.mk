@@ -205,6 +205,11 @@ endif
 ifneq ($(TARGET_DISABLES_GMS), true)
 $(warning Building With GMS)
 PRODUCT_SOURCE_ROOT_DIRS += -vendor/aospa/prebuilt/pixel
+# Keep PenguinOS Dialer (avoids Dialer <-> GoogleDialer mutual override dropping both)
+# while retaining Google Messages from PixelOS GMS.
+WITH_GMS_COMMS_SUITE := false
+PRODUCT_PACKAGES += \
+    PrebuiltBugle
 $(call inherit-product, vendor/pixel/gms/products/gms.mk)
 ifneq ($(TARGET_EXCLUDE_GMODULES), true)
 $(call inherit-product-if-exists, vendor/google/modules/build/mainline_modules.mk)
