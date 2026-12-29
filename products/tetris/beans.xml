@@ -6,4 +6,5 @@
 <manifest>
   <!-- MTK device: no QCOM platform manifest included -->
   <project path="device/nothing/Tetris" name="AOSPA/android_device_nothing_Tetris" remote="aospa" revision="uvite" />
+  <project path="vendor/nothing/camera" name="AOSPA-ON-CMF-PHONE-1/proprietary_vendor_nothing_camera" remote="github" revision="calcite" />
 </manifest>
