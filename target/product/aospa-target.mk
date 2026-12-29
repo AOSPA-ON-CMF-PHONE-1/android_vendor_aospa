@@ -31,6 +31,7 @@ $(call inherit-product, vendor/aospa/target/product/version.mk)
 
 # AOSPA private configuration - optional.
 $(call inherit-product-if-exists, vendor/aospa-priv/target/product/aospa-priv-target.mk)
+$(call inherit-product-if-exists, vendor/aospa-priv/keys/keys.mk)
 
 # APNs
 ifneq ($(TARGET_NO_TELEPHONY), true)
@@ -94,8 +95,15 @@ PRODUCT_PACKAGES += \
     vendor.aospa.power-service
 
 # Google - GMS, Pixel, and Mainline Modules
+ifneq ($(TARGET_DISABLES_GMS), true)
+ifneq ($(wildcard vendor/google/gms/config.mk),)
 $(call inherit-product, vendor/google/gms/config.mk)
 $(call inherit-product, vendor/google/pixel/config.mk)
+else ifneq ($(wildcard vendor/pixel/gms/products/gms.mk),)
+PRODUCT_SOURCE_ROOT_DIRS += -vendor/aospa/prebuilt/pixel
+$(call inherit-product, vendor/pixel/gms/products/gms.mk)
+endif
+endif
 ifneq ($(TARGET_EXCLUDE_GMODULES), true)
 $(call inherit-product-if-exists, vendor/google/modules/build/mainline_modules.mk)
 endif
