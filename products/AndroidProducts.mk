@@ -37,6 +37,12 @@ PRODUCT_MAKEFILES += \
     $(LOCAL_DIR)/sunny/aospa_sunny.mk \
     $(LOCAL_DIR)/surya/aospa_surya.mk
 
+# CMF Phone 1 (Tetris) — only register here if device/nothing/Tetris/AndroidProducts.mk is absent
+ifeq ($(wildcard device/nothing/Tetris/AndroidProducts.mk),)
+PRODUCT_MAKEFILES += \
+    $(LOCAL_DIR)/Tetris/aospa_Tetris.mk
+endif
+
 # Lunch targets
 COMMON_LUNCH_CHOICES += \
     aospa_alioth-userdebug \
@@ -69,4 +75,7 @@ COMMON_LUNCH_CHOICES += \
     aospa_sky-userdebug \
     aospa_spes-userdebug \
     aospa_sunny-userdebug \
-    aospa_surya-userdebug
+    aospa_surya-userdebug \
+    aospa_Tetris-user \
+    aospa_Tetris-userdebug \
+    aospa_Tetris-eng

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!--
+     SPDX-FileCopyrightText: 2026 Paranoid Android
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest>
+  <!-- MTK device: no QCOM platform manifest included -->
+
+  <!-- Device, Kernel & Proprietary Vendor -->
+  <project path="device/nothing/Tetris" name="AOSPA-ON-CMF-PHONE-1/android_device_nothing_Tetris" remote="github" revision="calcite" />
+  <project path="device/nothing/Tetris-kernel" name="AOSPA-ON-CMF-PHONE-1/android_device_nothing_Tetris-kernel" remote="github" revision="calcite" />
+  <project path="vendor/nothing/Tetris" name="AOSPA-ON-CMF-PHONE-1/proprietary_vendor_nothing_Tetris" remote="github" revision="calcite" />
+
+  <!-- MediaTek HALs, SEPolicy, Dolby Atmos & Wi-Fi/Hostapd -->
+  <project path="hardware/mediatek" name="AOSPA-ON-CMF-PHONE-1/android_hardware_mediatek" remote="github" revision="calcite" />
+  <project path="hardware/dolby" name="AOSPA-ON-CMF-PHONE-1/hardware_dolby" remote="github" revision="calcite" />
+  <project path="hardware/lineage/compat" name="AOSPA-ON-CMF-PHONE-1/hardware_lineage_compat" remote="github" revision="calcite" />
+  <project path="device/mediatek/sepolicy_vndr" name="AOSPA-ON-CMF-PHONE-1/android_device_mediatek_sepolicy_vndr" remote="github" revision="calcite" />
+  <project path="external/tinycompress" name="AOSPA-ON-CMF-PHONE-1/android_external_tinycompress" remote="github" revision="calcite" />
+  <project path="external/wpa_supplicant_8" name="AOSPA-ON-CMF-PHONE-1/external_wpa_supplicant_8" remote="github" revision="calcite" />
+
+  <!-- PixelOS GMS (Git LFS) -->
+  <project path="vendor/pixel/gms" name="pixelos-aosp/proprietary_vendor_pixel_gms-17" remote="gitlab" revision="seventeen" clone-depth="1" />
+</manifest>
