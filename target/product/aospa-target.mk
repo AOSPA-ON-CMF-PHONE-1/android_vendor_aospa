@@ -204,7 +204,8 @@ endif
 # Google - GMS, Pixel, and Mainline Modules
 ifneq ($(TARGET_DISABLES_GMS), true)
 $(warning Building With GMS)
-$(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
+PRODUCT_SOURCE_ROOT_DIRS += -vendor/aospa/prebuilt/pixel
+$(call inherit-product, vendor/pixel/gms/products/gms.mk)
 ifneq ($(TARGET_EXCLUDE_GMODULES), true)
 $(call inherit-product-if-exists, vendor/google/modules/build/mainline_modules.mk)
 endif
